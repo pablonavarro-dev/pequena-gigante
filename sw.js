@@ -1,6 +1,6 @@
 // Service worker: keeps the app available offline (gym, sports hall).
 // Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'pg-mxtfk9u9';
+const VERSION = 'pg-mxz0x8ef';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,12 +19,15 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Pages: network first so updates arrive, cache as fallback when offline
+  // Pages: network first so updates arrive, but with bad signal the saved copy opens after 3 seconds
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
-    );
+    const net = fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(VERSION).then((c) => c.put('./index.html', copy))); }
+      return res;
+    });
+    const saved = () => caches.match('./index.html');
+    const slow = new Promise((ok) => setTimeout(ok, 3000)).then(saved).then((hit) => hit || net);
+    e.respondWith(Promise.race([net, slow]).catch(() => saved()));
     return;
   }
   // Own files and Google Fonts: cache first, refresh in the background
