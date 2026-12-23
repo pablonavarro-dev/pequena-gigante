@@ -275,6 +275,76 @@ dialog[open]::backdrop{animation:fade .25s}
 .cardback p{margin:0;display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #6B635A;padding-bottom:7px}
 .cardback p b{color:var(--yellow);text-align:right}
 
+/* Week tiles, month and comic recap */
+.k-gym{background:var(--orange)}.k-volley{background:#9CCBB0}.k-match{background:var(--yellow)}.k-rest{background:#E5DCCB}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end}
+.wd{position:relative;height:104px;padding:8px 0 6px;border:2.5px solid var(--ink);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:transform .13s}
+.wd:active,.md:active{transform:scale(.94)}
+.wd b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1}
+.wd span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.wd small{font-size:12px;font-weight:800}
+.wd.now{height:120px;box-shadow:4px 4px 0 var(--ink)}
+.wd.now::before{content:"HOY";position:absolute;top:-13px;background:var(--ink);color:var(--yellow);font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.wd i,.md.dn::after{position:absolute;right:-5px;top:-8px;width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;font:800 12px/21px var(--body);text-align:center}
+.wd.now i{top:auto;bottom:-8px}
+.once{border-style:dashed!important}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;font-weight:600;margin-top:12px}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:14px;height:14px;border:2px solid var(--ink);border-radius:4px}
+.dayop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dayop button{min-height:62px;border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;transition:transform .13s}
+.dayop [aria-pressed="false"]{background:var(--white)}
+.dayop [aria-pressed="true"]{box-shadow:4px 4px 0 var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal b{text-align:center;font-size:13px}
+.md{position:relative;height:52px;padding:3px 5px;border:2px solid var(--ink);border-radius:9px;font-weight:800;font-size:13px;display:flex;align-items:flex-start;transition:transform .13s}
+.md svg{position:absolute;right:3px;bottom:3px}
+.md.k-rest{background:var(--white)}
+.md.past:not(.dn){background:var(--paper);color:var(--muted);border-color:#A89F92}.md.past:not(.dn) svg{opacity:.45}
+.md.dn::after{content:"✓";right:-4px;top:-6px;width:17px;height:17px;font-size:10px;line-height:17px}
+.md.now{outline:3px solid var(--ink);outline-offset:2px}
+.mnav{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--white);font-weight:800;font-size:18px}
+.comic{position:relative;height:398px}
+.pn{position:absolute}.pn>svg{position:absolute;inset:0;width:100%;height:100%}
+.pn p{position:relative;margin:0;padding-top:9px;font-size:13px;font-weight:800;line-height:1.2;overflow-wrap:break-word}
+.pn p b{display:block;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.1;margin-bottom:2px}
+.pn>span{position:absolute;bottom:10px}
+.enter .pn{animation:panelin .4s calc(.3s + var(--n)*.09s) cubic-bezier(.2,1.3,.4,1) both}
+@keyframes panelin{from{opacity:0;transform:scale(.8)}}
+
+/* Release notes with pictures */
+.rel{display:flex;flex-direction:column;gap:10px;border:2.5px solid var(--ink);border-radius:8px;background:var(--white);padding:14px}
+.rel h4{margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.05;text-transform:uppercase}
+.pics{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:none}
+.pics::-webkit-scrollbar{display:none}
+.pics figure{flex:0 0 78%;margin:0;scroll-snap-align:start}
+.pics img{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:12px;background:#E5DCCB}
+.pics figcaption{margin-top:8px;font-size:15px;line-height:1.35}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border:2px solid var(--ink);border-radius:50%}.dots .on{background:var(--orange)}
+/* Match diary */
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{min-height:44px;padding:0 15px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white);font-weight:800;font-size:15px;transition:transform .13s}
+.picks button:active{transform:scale(.94)}.picks [aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.dp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dp>div{border:3px solid var(--ink);border-radius:5px;background:var(--white);padding:12px;min-width:0}
+.dp b{display:block;margin-top:4px;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.1;text-transform:uppercase}
+.dp p{margin:7px 0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.dp .wide,.dp .dp-top{grid-column:1/-1}
+.dp .ink{background:var(--ink);color:var(--paper)}.dp .ink em{color:var(--yellow)}.dp cite{font-style:normal;font-family:var(--display);font-size:17px;color:var(--yellow)}
+.dp .dp-top{position:relative;height:160px;background:var(--yellow);overflow:hidden;display:grid;place-items:center}
+.dp-top svg{position:absolute;inset:0;width:100%;height:100%}
+.dp-top h3{position:relative;font-size:clamp(44px,15vw,64px);color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke;transform:rotate(-6deg);animation:pop .4s .15s cubic-bezier(.3,1.6,.5,1) both}
+/* Ball challenge */
+.reto{position:fixed;inset:0;z-index:55;background:var(--ink);color:var(--paper);overflow:auto;animation:fade .25s}
+.reto-in{max-width:480px;min-height:100%;margin:0 auto;padding:18px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.reto h2{margin:0;font-size:34px;color:var(--yellow)}
+.reto svg{width:100%;height:auto;max-height:26vh;overflow:visible}
+.reto p{margin:0;font-size:15px;line-height:1.45}
+.reto-x{width:44px;padding:0!important}
+.reto-t{font-family:var(--display);font-weight:400;font-size:72px;line-height:1;text-align:center}
+.reto-n{display:flex;align-items:center;justify-content:center;gap:20px}
+.reto-n button{width:60px;height:60px;border:3px solid var(--paper);border-radius:50%;background:none;color:var(--paper);font-size:28px;font-weight:800;touch-action:manipulation}
+.reto-n input{width:110px;background:none;border:0;border-bottom:2px dashed var(--paper);color:var(--paper);text-align:center;font-family:var(--display);font-size:52px;line-height:1;padding:0}
+
 /* Manga page turn */
 .page{position:fixed;inset:0;z-index:70;overflow:hidden;background:var(--paper);transform-origin:0 50%;animation:pagein .4s cubic-bezier(.2,.8,.2,1) both;box-shadow:-14px 0 0 var(--ink)}
 .page>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -875,6 +945,23 @@ const VERSE_USE = {
   luz: 'Para compartir: busca a una compañera y anímala tú primero.'
 };
 
+// Match diary: one tap per question
+const DIARY = {
+  feel: ['¿CÓMO TE NOTASTE?', ['Volando', 'Bien', 'Pesada', 'Nerviosa']],
+  best: ['TU MEJOR MOMENTO', ['Un remate', 'Un bloqueo', 'El saque', 'Una defensa', 'Una colocación', 'Animar al equipo']],
+  next: ['PARA LA PRÓXIMA', ['Carrera', 'Recepción', 'Saque', 'Colocación', 'Calma']]
+};
+// Ball challenges for free days: short, low load, one number to beat. f: what it helps with (matches the diary)
+const BALLS = [
+  { id:'dedos', n:'Muro de dedos', f:'Colocación', s:180, u:'¿CUÁNTOS SEGUIDOS?', art:'wall', d:'Toques de dedos seguidos contra la pared.', how:'A un metro y medio de la pared, rodillas flexionadas y manos por encima de la frente. Si se cae, vuelve a contar.' },
+  { id:'ante', n:'Antebrazos de hierro', f:'Recepción', s:180, u:'¿CUÁNTOS SEGUIDOS?', art:'wall', d:'Pases de antebrazos seguidos contra la pared.', how:'A dos metros de la pared, brazos juntos y estirados. Empuja con las piernas, no con los brazos.' },
+  { id:'cielo', n:'Cielo y suelo', f:'Recepción', s:120, u:'¿CUÁNTOS SEGUIDOS?', art:'up', d:'Uno de antebrazos, uno de dedos, sin que caiga.', how:'Tú sola, lanzando el balón hacia arriba. Alterna antebrazos y dedos y muévete debajo de él.' },
+  { id:'sentada', n:'Dedos sentada', f:'Colocación', s:120, u:'¿CUÁNTOS SEGUIDOS?', art:'up', d:'Toques de dedos sin poder usar las piernas.', how:'Sentada en el suelo, toques cortos hacia arriba. Así solo mandan las manos.' },
+  { id:'diana', n:'Diana en la pared', f:'Saque', s:180, max:10, u:'ACIERTOS DE 10', art:'wall', d:'Diez saques suaves a una marca en la pared.', how:'Pega un papel algo más alto que la red y saca flojito desde cuatro o cinco metros. Cuenta puntería, no fuerza.' },
+  { id:'pasos', n:'Pasos y para', f:'Carrera', s:120, u:'¿CUÁNTAS LIMPIAS?', art:'up', d:'La carrera de remate, sin saltar.', how:'Haz tus pasos de batida, termina con los dos pies y los brazos atrás, y frena. Solo cuentan las que salen equilibradas.' },
+  { id:'bote', n:'Bote y aire', f:'Calma', s:120, max:10, u:'RONDAS DE 10', art:'up', d:'Tu ritual antes de sacar.', how:'Bota el balón tres veces, coge aire en 4 y suéltalo en 6. Eso es una ronda. Hazlo igual en el partido.' }
+];
+
 const QUIPS = {
   rest: ['Sacude las piernas y respira por la nariz.',
     'Hinata tampoco era la más alta de la pista. Y mira hasta dónde llegaba.',
@@ -908,13 +995,26 @@ const KEY = 'pequenaGigante.v1';
 const SCHEMA = 4;
 // Release notes, newest first. After an update she sees every release she has not seen yet.
 const RELEASES = [
+  { id: '2026-12-23c', t: 'Partidos y balón', items: [
+    ['Diario de partido.', 'Al día siguiente, tres toques: cómo te notaste, tu mejor momento y qué mejorar.'],
+    ['Una página por partido.', 'Se guarda con tu versículo. Está en el mes, tocando ese día.'],
+    ['Reto de balón.', 'Los días libres, un reto corto para casa. Con tu récord, claro.'],
+    ['Todo conectado.', 'Si quieres mejorar la recepción, te saldrán retos de recepción.'] ],
+    pics: [['diario', 'Tres toques al día siguiente'], ['pagina', 'Y queda una página de ese partido'], ['reto', 'Días libres: un reto de balón en Hoy'], ['jugar', 'Juega, cuenta y bate tu récord']] },
+  { id: '2026-12-23b', t: 'Tus días, más claros', items: [
+    ['Tu semana, con dibujos.', 'De un vistazo: gimnasio, vóley, partido o libre.'],
+    ['Toca un día y cámbialo.', 'Solo esa vez o todas las semanas.'],
+    ['El mes entero.', 'Lo que has hecho, lo que viene y el próximo test.'],
+    ['Los domingos, viñetas.', 'Tu semana contada como una página de manga.'] ],
+    pics: [['semana', 'Tu semana, en Hoy'], ['dia', 'Toca un día para cambiarlo'], ['mes', '«Ver el mes»: lo hecho y lo que viene'], ['vinetas', 'Los domingos, tu semana en viñetas']] },
   { id: '2026-12-23', t: 'Tu sesión, a tu manera', items: [
     ['Orden libre.', 'Toca el ejercicio que quieras en cada momento. ¿Un gemelo para descansar entre sentadillas? Adelante.'],
     ['Corrige las series.', '¿Te has equivocado de peso? Toca la serie y cámbialo, también en sesiones pasadas.'],
     ['Sesiones largas.', 'Rutinas de gimnasio de 1 a 2 horas. En Hoy eliges cuánto tiempo tienes.'],
     ['Más y menos.', 'Añade o quita ejercicios y series a mitad de sesión.'],
     ['Con más manga.', 'Pasas página al empezar y al terminar, y tu marca trepa por la pared después de cada test.'],
-    ['Cambia:', 'para anotar una serie ahora basta con un toque, sin mantener pulsado.'] ] },
+    ['Cambia:', 'para anotar una serie ahora basta con un toque, sin mantener pulsado.'] ],
+    pics: [['orden', 'Arriba, todos los ejercicios: toca el que quieras'], ['corregir', 'Toca una serie hecha para corregirla'], ['tiempo', 'En Hoy, elige cuánto tiempo tienes']] },
   { id: '2026-12-22', t: 'Brazo, hombro y partidos', items: [
     ['Pecho, espalda y brazo.', 'Rutinas para rematar más fuerte, también en casa.'],
     ['Calentamiento a medida.', 'Si toca hombro o brazo, se acabaron los pogos.'],
@@ -924,7 +1024,7 @@ const RELEASES = [
     ['Y un secreto.', 'Está a la vista, en la portada. Pista: bota.'] ] }
 ];
 const RELEASE = RELEASES[0].id;
-const defaultState = () => ({ v: SCHEMA, profile: null, tests: [], logs: [], checkins: [], active: null, planOverrides: {}, custom: [],
+const defaultState = () => ({ v: SCHEMA, profile: null, tests: [], logs: [], checkins: [], active: null, planOverrides: {}, custom: [], dayEdits: {}, recapSeen: null, diary: {}, balls: { best: {}, log: [] },
   care: { items: [], done: {} }, secrets: {}, eggBest: 0, verses: { days: {}, open: {} }, seen: null, lastBackup: null });
 const DEFAULT_DAYS = { 1:[2], 2:[1,4], 3:[0,2,4], 4:[0,1,3,4], 5:[0,1,2,3,4], 6:[0,1,2,3,4,5], 7:[0,1,2,3,4,5,6] };
 // Pictures end up in the page markup, so only real embedded images are accepted (a backup file could carry anything)
@@ -938,6 +1038,9 @@ function migrate(s) {
   }
   if (!out.planOverrides || typeof out.planOverrides !== 'object') out.planOverrides = {};
   if (!Array.isArray(out.custom)) out.custom = [];
+  if (!out.dayEdits || typeof out.dayEdits !== 'object') out.dayEdits = {};
+  if (!out.diary || typeof out.diary !== 'object') out.diary = {};
+  if (!out.balls?.best || !Array.isArray(out.balls?.log)) out.balls = { best: {}, log: [] };
   // Exercises can be retired between versions: drop them from custom routines and stale sessions.
   out.custom = out.custom.map(c => ({ ...c, items: c.items.filter(id => EX[id]) })).filter(c => c.items.length);
   if (out.active && !(Array.isArray(out.active.items) && out.active.items.every(it => EX[it.id]))) out.active = null;
@@ -1091,7 +1194,7 @@ function feathers() {
   const records = state.logs.reduce((n, l) => n + (l.records || 0), 0);
   const tests = state.tests.length;
   const perWeek = {};
-  for (const l of state.logs) { const w = perWeek[weekKey(l.date)] ??= { n: 0, target: l.target || 1 }; w.n += 1; }
+  for (const l of state.logs) { const w = perWeek[weekKey(l.date)] ??= { n: 0, target: l.target || 1 }; w.n += 1; w.target = Math.min(w.target, l.target || 1); }
   const weeks = Object.values(perWeek).filter(w => w.n >= w.target).length;
   return { total: sessions + records * 2 + tests * 3 + weeks * 5, sessions, records, tests, weeks };
 }
@@ -1099,33 +1202,38 @@ function rankOf(n) { let r = RANKS[0]; for (const x of RANKS) if (n >= x[0]) r =
 function nextRank(n) { return RANKS.find(x => x[0] > n) || null; }
 const isUnlocked = (r) => !r.unlock || feathers().total >= r.unlock;
 
-/* Weekly plan: weekday -> routine id */
-function weekPlan(wIdx = weekIndex()) {
-  const days = trainDays(); const volley = volleyDays();
-  const types = (SLOTS[clamp(days.length, 1, 7)] || []).slice();
-  const plan = {}; const seen = {}; const fe = feathers().total;
+/* What a date holds: a one-off change for that date, or her usual week */
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dateOf = (iso) => new Date(iso + 'T12:00:00');
+const usualDay = (wd) => ({ gym: trainDays().includes(wd), volley: volleyDays().includes(wd), match: matchDays().includes(wd), r: state.planOverrides?.[wd] || null });
+const dayFlags = (iso) => state.dayEdits[iso] || usualDay(weekday(dateOf(iso)));
+
+/* Weekly plan for the week starting on that Monday: weekday -> routine id */
+function weekPlan(monday = mondayOf()) {
+  const wIdx = weekIndex(monday); const F = (i) => dayFlags(localISO(addDays(monday, i)));
+  const flags = Array.from({ length: 7 }, (_, i) => F(i));
+  const days = [0, 1, 2, 3, 4, 5, 6].filter(d => flags[d].gym);
+  const plan = {}; if (!days.length) return plan;
+  const types = SLOTS[days.length].slice(); const seen = {}; const fe = feathers().total;
   for (const d of days) {
     // Power work goes on non-volleyball days when possible: volleyball practice already has lots of jumps.
     let i = 0;
-    if (volley.includes(d)) { const j = types.findIndex(t => t !== 'P'); if (j >= 0) i = j; }
+    if (flags[d].volley) { const j = types.findIndex(t => t !== 'P'); if (j >= 0) i = j; }
     let type = types.splice(i, 1)[0] || 'S';
     let turn = wIdx;
     if (type === 'X') { type = wIdx % 2 ? 'S' : 'U'; turn = Math.floor(wIdx / 2); }
     const pool = POOLS[type].filter(id => { const r = routineById(id); return !r.unlock || fe >= r.unlock; });
     const k = seen[type] = (seen[type] ?? -1) + 1;
     plan[d] = pool[(turn + k) % pool.length];
-  }
-  for (const [d, id] of Object.entries(state.planOverrides || {})) {
-    const r = allRoutines().find(x => x.id === id);
-    if (days.includes(Number(d)) && r && isUnlocked(r)) plan[d] = id;
+    const own = flags[d].r && allRoutines().find(x => x.id === flags[d].r); // a routine she fixed for that day
+    if (own && isUnlocked(own)) plan[d] = own.id;
   }
   // Match rules (applied last, they win): no gym on match day, only an activation the day before,
-  // and no plyometrics the day after.
-  for (const m of matchDays()) {
-    const prev = (m + 6) % 7, next = (m + 1) % 7;
-    delete plan[m];
-    if (plan[prev] && !matchDays().includes(prev)) plan[prev] = 'activacion';
-    if (plan[next] && POOLS.P.includes(plan[next])) plan[next] = 'muelles';
+  // and no plyometrics the day after. Neighbours are real dates, so Sunday and Monday also count.
+  for (const d of days) {
+    if (flags[d].match) delete plan[d];
+    else if (F(d + 1).match) plan[d] = 'activacion';
+    else if (F(d - 1).match && POOLS.P.includes(plan[d])) plan[d] = 'muelles';
   }
   return plan;
 }
@@ -1225,8 +1333,9 @@ function todayInfo() {
   const plan = weekPlan(); const wd = weekday(); const dates = weekDates();
   const doneToday = state.logs.some(l => l.date === today() && l.routine !== 'calma'); // stretching alone is not the workout
   const doneIds = state.logs.filter(l => weekKey(l.date) === weekKey(today())).map(l => l.routine);
-  const kind = matchDays().includes(wd) ? 'match' : plan[wd] ? 'train' : volleyDays().includes(wd) ? 'volley' : 'rest';
-  const planned = trainDays().map(d => plan[d]).filter(Boolean);
+  const fl = dayFlags(today());
+  const kind = fl.match ? 'match' : plan[wd] ? 'train' : fl.volley ? 'volley' : 'rest';
+  const planned = Object.keys(plan).sort().map(d => plan[d]);
   const pending = planned.find(id => !doneIds.includes(id)) || planned[0] || 'ataque';
   return { plan, wd, dates, doneToday, kind, routine: routineById(plan[wd] || pending) };
 }
@@ -1643,7 +1752,7 @@ function viewHoy() {
   const canPick = info.kind === 'train' && !info.doneToday && r.id !== 'activacion' && !['casa', 'larga', 'propias'].includes(r.sec);
   if (canPick && hoyMode !== 'short') r = routineById(hoyMode === 'casa' ? homeFor(r.id) : longFor(r.id, hoyMode === 'h1' ? 0 : 1));
   const fe = feathers(); const rank = rankOf(fe.total); const nr = nextRank(fe.total);
-  const wk = sessionsThisWeek(); const target = plannedDays(p);
+  const wk = sessionsThisWeek(); const target = Math.max(1, Object.keys(info.plan).length);
   const t = lastTest();
   const exList = r.items.map(id => `<div class="exline"><span class="nm">${EX[id].n}<small>${amountOf(id, r.sets?.[id])}</small></span><button class="watch" data-ex="${id}">${playIcon}Ver cómo</button></div>`).join('');
   const kicker = `DORSAL ${esc(p.number ?? 10)} · SEMANA ${trainingWeek()}${isDeloadWeek() ? ' · DESCARGA' : ''}`;
@@ -1689,9 +1798,12 @@ function viewHoy() {
   }
   return top + `<div class="wrap pull">
       ${coach(msg, { happy: info.doneToday })}
-      ${matchDays().includes(info.wd) ? verseCard() : ''}
+      ${info.kind === 'match' ? verseCard() : ''}
       ${weekStrip(info)}
+      ${diaryCard()}
+      ${recapCard(info)}
       ${main}
+      ${ballCard(info)}
       ${careCard()}
       ${backupNote()}
       ${!t ? '<a class="btn yellow" href="#pared">Hacer mi primer test</a>' : ''}
@@ -1912,18 +2024,310 @@ function rankCard(fe) {
   </section>`;
 }
 
+const DAYK = { gym: 'Gimnasio', volley: 'Vóley', match: 'Partido', rest: 'Libre' };
+const dayIcon = (k, s = 27) => `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none" stroke="#1E1B18" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${{
+  gym: '<path d="M9 16h14M7 9v14M3 12v8M25 9v14M29 12v8"/>',
+  volley: '<circle cx="16" cy="16" r="13" fill="#fff"/><path d="M4 12c7 5 16 6 24 0M8 26c2-8 8-16 17-20M16 3c-4 8-4 18 2 26"/>',
+  match: '<path fill="#fff" d="M9 4h14v8c0 6-3 9-7 9s-7-3-7-9Z"/><path d="M9 7H4c0 6 2 8 6 8M23 7h5c0 6-2 8-6 8M16 21v5M10 28h12"/>',
+  rest: '<path fill="#fff" d="M26 19A11 11 0 1 1 13 5a9 9 0 0 0 13 14Z"/>',
+  test: '<path d="M16 27V6M8 14l8-8 8 8M6 28h20"/>' }[k]}</svg>`;
+const dayKind = (f) => f.match ? 'match' : f.gym ? 'gym' : f.volley ? 'volley' : 'rest';
+const isMatch = (iso) => !!state.verses.days[iso] || dayFlags(iso).match;
+const dayName = (iso) => `${DAY_LONG[weekday(dateOf(iso))].toLowerCase()} ${Number(iso.slice(8))}`;
+
 function weekStrip(info) {
   const done = new Set(state.logs.map(l => l.date));
-  const cells = info.dates.map((iso, d) => {
-    const isToday = d === info.wd; const gym = info.plan[d]; const volley = volleyDays().includes(d); const match = matchDays().includes(d);
-    const mark = done.has(iso) ? '<span style="font-size:15px">✓</span>' : gym ? '<span ' + (isToday ? 'class="todaydot" ' : '') + 'style="width:10px;height:10px;border-radius:50%;background:var(--orange);border:2px solid ' + (isToday ? 'var(--yellow)' : 'var(--ink)') + '"></span>' : '<span style="height:14px"></span>';
-    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:8px;${isToday ? 'background:var(--ink);color:var(--yellow);' : ''}">
-      <b style="font-size:13px">${DAY_SHORT[d]}</b>${mark}<span style="font-size:${match ? 9 : 10}px;letter-spacing:-.02em;font-weight:800;min-height:12px;${match && !isToday ? 'color:var(--orange-text)' : ''}">${match ? 'PARTIDO' : volley ? 'VÓLEY' : ''}</span></div>`;
+  return `<section aria-label="Mi semana">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="kicker dark">MI SEMANA</span><button class="linkbtn" data-action="month">Ver el mes</button></div>
+    <div class="wk">${info.dates.map((iso, d) => {
+      const f = dayFlags(iso); const k = dayKind(f); const both = k === 'gym' && f.volley; const now = d === info.wd;
+      return `<button type="button" class="wd k-${k} ${now ? 'now' : ''} ${state.dayEdits[iso] ? 'once' : ''}" data-action="dayOpen" data-iso="${iso}" aria-label="${dayName(iso)}${now ? ', hoy' : ''}: ${both ? 'gimnasio y vóley' : DAYK[k].toLowerCase()}${done.has(iso) ? ', sesión hecha' : ''}"><b>${DAY_SHORT[d]}</b><span>${both ? dayIcon('gym', 23) + dayIcon('volley', 21) : dayIcon(k)}</span><small>${Number(iso.slice(8))}</small>${done.has(iso) ? '<i>✓</i>' : ''}</button>`; }).join('')}</div>
+    <div class="legend">${Object.entries(DAYK).map(([k, l]) => `<span><i class="k-${k}"></i>${l}</span>`).join('')}</div>
+  </section>`;
+}
+
+function daySheet(iso) {
+  const back = sheetReturn?.type === 'month' ? sheetReturn : null;
+  const wd = weekday(dateOf(iso)); const logs = state.logs.map((l, li) => [l, li]).filter(([l]) => l.date === iso);
+  const title = `<span class="kicker dark">${iso === today() ? 'HOY' : fmtDate(iso)}</span><h3>${dayName(iso)}</h3>`;
+  const hist = logs.map(([l, li]) => `<div class="exline"><span class="nm">${esc(routineById(l.routine).n)}<small>${l.min || '–'} min${l.records ? ' · ¡récord!' : ''}</small></span><button class="watch" data-action="logOpen" data-li="${li}" style="background:var(--paper)">Ver</button></div>`).join('');
+  const backBtn = back ? '<button class="btn small ghost" data-action="sheetBack">← Volver al mes</button>' : '';
+  if (iso < today()) {
+    const v = state.verses.open[iso] && VERSES.find(x => x[0] === state.verses.days[iso]);
+    const e = state.diary[iso] && !state.diary[iso].skip ? state.diary[iso] : null; const match = isMatch(iso);
+    if (e) {
+      openSheet(`${diaryPage(iso, e, v)}${hist ? `<div class="panel" style="box-shadow:none">${hist}</div>` : ''}
+        <button class="btn small ghost" data-action="diaryOpen" data-iso="${iso}">Cambiar algo</button>${backBtn}<button class="btn" data-close>Cerrar</button>`, null, true);
+      return;
+    }
+    openSheet(`${title}
+      ${match ? `<button class="btn yellow" data-action="diaryOpen" data-iso="${iso}">Contar cómo fue el partido</button>` : ''}
+      ${hist ? `<div class="panel" style="box-shadow:none">${hist}</div>` : ''}
+      ${v ? `<div class="vitem"><small>Día de partido</small><p>${verseWords(v)}</p><b>${esc(v[0])}</b></div>` : ''}
+      ${!hist && !v && !match ? '<p style="margin:0;font-size:15px">Ese día no hay nada apuntado. Los días libres también cuentan.</p>' : ''}
+      ${backBtn}<button class="btn" data-close>Cerrar</button>`, null, true);
+    return;
+  }
+  const f = { ...dayFlags(iso) }; let once = true; const D = DAY_LONG[wd].toLowerCase(); const plural = wd > 4 ? D + 's' : D;
+  const opts = allRoutines().filter(isUnlocked).map(r => `<option value="${esc(r.id)}" ${f.r === r.id ? 'selected' : ''}>${esc(r.n)}</option>`).join('');
+  openSheet(`${title}
+    ${hist ? `<div class="panel" style="box-shadow:none">${hist}</div>` : ''}
+    <span class="kicker dark">¿QUÉ HAY ESE DÍA?</span>
+    <div class="dayop">${Object.entries(DAYK).map(([k, l]) => `<button type="button" class="k-${k}" data-dk="${k}">${dayIcon(k, 30)}${l}</button>`).join('')}</div>
+    <div class="field" id="dayR"><label for="d-r">Rutina</label><select id="d-r"><option value="">La que toque</option>${opts}</select></div>
+    <p class="note" id="dayTip" style="margin:0"></p>
+    <span class="kicker dark">EL CAMBIO ES PARA…</span>
+    <div class="seg" role="group" aria-label="Alcance del cambio"><button type="button" data-once="1" aria-pressed="true">${wd > 4 ? 'Solo este' : 'Solo este'} ${D}</button><button type="button" data-once="0" aria-pressed="false">Todos los ${plural}</button></div>
+    <button class="btn" id="daySave">Guardar</button>
+    ${state.dayEdits[iso] ? '<button class="btn small ghost" id="dayReset">Volver a lo de siempre</button>' : ''}${backBtn}`, (root) => {
+      const paint = () => {
+        const on = { gym: f.gym, volley: f.volley, match: f.match, rest: !f.gym && !f.volley && !f.match };
+        root.querySelectorAll('[data-dk]').forEach(b => b.setAttribute('aria-pressed', String(on[b.dataset.dk])));
+        $('#dayR', root).hidden = !f.gym;
+        const tip = $('#dayTip', root); tip.hidden = !f.match && !(f.gym && f.volley);
+        tip.innerHTML = f.match ? `<b>Reajusto lo de alrededor.</b> ${DAY_LONG[(wd + 6) % 7]}: si hay gimnasio, solo activación. ${DAY_LONG[(wd + 1) % 7]}: nada de saltos.` : 'Gimnasio y vóley el mismo día: te pondré algo sin muchos saltos.';
+      };
+      root.querySelectorAll('[data-dk]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.dk;
+        if (k === 'rest') f.gym = f.volley = f.match = false;
+        else if (k === 'match') { f.match = !f.match; if (f.match) f.gym = f.volley = false; }
+        else { f[k] = !f[k]; f.match = false; }
+        paint();
+      }));
+      root.querySelectorAll('[data-once]').forEach(b => b.addEventListener('click', () => { once = b.dataset.once === '1'; root.querySelectorAll('[data-once]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+      const end = (msg) => { save(); render(); if (back) sheetBackTo(back); else sheet.close(); toast(msg); };
+      $('#daySave', root).addEventListener('click', () => {
+        const next = { gym: f.gym, volley: f.volley, match: f.match, r: f.gym ? $('#d-r', root).value || null : null };
+        delete state.dayEdits[iso];
+        if (once) { if (JSON.stringify(next) !== JSON.stringify(usualDay(wd))) state.dayEdits[iso] = next; }
+        else {
+          const p = state.profile;
+          for (const [k, key] of [['gym', 'trainDays'], ['volley', 'volleyDays'], ['match', 'matchDays']]) p[key] = [...new Set([...(p[key] || []).filter(x => x !== wd), ...(next[k] ? [wd] : [])])].sort((a, b) => a - b);
+          p.days = p.trainDays.length;
+          if (next.r) state.planOverrides[wd] = next.r; else delete state.planOverrides[wd];
+        }
+        end(once ? 'Cambiado solo ese día' : `Cambiado: todos los ${plural}`);
+      });
+      $('#dayReset', root)?.addEventListener('click', () => { delete state.dayEdits[iso]; end('Vuelve a lo de siempre'); });
+      paint();
+    }, true);
+}
+
+function monthSheet(y = new Date().getFullYear(), m = new Date().getMonth()) {
+  const first = new Date(y, m, 1); y = first.getFullYear(); m = first.getMonth();
+  const n = new Date(y, m + 1, 0).getDate(); const now = today();
+  const logs = new Set(state.logs.map(l => l.date)); const tests = new Set(state.tests.map(t => t.date));
+  const start = [...state.logs, ...state.tests].map(x => x.date).sort()[0] || now; // nothing to show before she started
+  const last = lastTest(); const nextTest = last ? localISO(addDays(dateOf(last.date), 28)) : null;
+  const isos = Array.from({ length: n }, (_, i) => `${y}-${pad2(m + 1)}-${pad2(i + 1)}`);
+  const cells = isos.map((iso, i) => {
+    const past = iso < now; const f = dayFlags(iso);
+    const k = isMatch(iso) ? 'match' : logs.has(iso) ? 'gym' : iso < start ? 'rest' : dayKind(f);
+    const test = tests.has(iso) || (iso === nextTest && iso >= now);
+    const label = `${dayName(iso)}: ${DAYK[k].toLowerCase()}${logs.has(iso) ? ', sesión hecha' : ''}${test ? ', test de salto' : ''}`;
+    return `<button type="button" class="md k-${k} ${past ? 'past' : ''} ${logs.has(iso) || tests.has(iso) ? 'dn' : ''} ${iso === now ? 'now' : ''} ${state.dayEdits[iso] && !past ? 'once' : ''}" data-action="dayOpen" data-iso="${iso}" aria-label="${label}">${i + 1}${test ? dayIcon('test', 22) : k === 'rest' ? '' : dayIcon(k, 22)}</button>`;
   }).join('');
-  return `<div class="panel" style="gap:8px;padding:12px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker dark">MI SEMANA</span><button class="btn small ghost" data-action="planner" style="min-height:36px">Editar días</button></div>
-    <div style="display:flex;gap:2px">${cells}</div>
-  </div>`;
+  const name = first.toLocaleDateString('es-ES', { month: 'long' }); const sess = state.logs.filter(l => l.date.startsWith(isos[0].slice(0, 7))).length;
+  const mat = isos.filter(iso => iso >= start && isMatch(iso)).length; const toTest = nextTest ? Math.round((dateOf(nextTest) - dateOf(now)) / 864e5) : null;
+  openSheet(`<span class="kicker dark">LO HECHO Y LO QUE VIENE</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><button type="button" class="mnav" data-action="monthGo" data-y="${y}" data-m="${m - 1}" aria-label="Mes anterior">←</button><h3 style="text-align:center">${name}${y !== new Date().getFullYear() ? ' ' + y : ''}</h3><button type="button" class="mnav" data-action="monthGo" data-y="${y}" data-m="${m + 1}" aria-label="Mes siguiente">→</button></div>
+    <div class="cal">${DAY_SHORT.map(d => `<b aria-hidden="true">${d}</b>`).join('')}${'<span></span>'.repeat(weekday(first))}${cells}</div>
+    <div class="legend">${['gym', 'volley', 'match'].map(k => `<span><i class="k-${k}"></i>${DAYK[k]}</span>`).join('')}<span>${dayIcon('test', 16)}Test</span><span><i class="once"></i>Cambio puntual</span></div>
+    <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b>${sess}</b><span>Sesiones</span></div><div class="stat"><b>${mat}</b><span>${mat === 1 ? 'Partido' : 'Partidos'}</span></div><div class="stat"><b>${toTest === null ? '–' : Math.max(0, toTest)}</b><span>Días al test</span></div></div>
+    <p class="hint">Toca un día para verlo o cambiarlo.</p>
+    <button class="btn small ghost" data-action="planner">Cambiar mi semana de siempre</button>`);
+  sheetReturn = { type: 'month', y, m };
+}
+function sheetBackTo(r) { sheetReturn = r; sheetBack(); }
+
+/* The week as a comic page, one panel per day */
+const PANELS = [[0, 0, 47, 118, [0, 0, 100, 0, 92, 100, 0, 100]], [45, 0, 55, 118, [8, 0, 100, 0, 100, 100, 0, 100]],
+  [0, 126, 64, 142, [0, 0, 100, 0, 93, 100, 0, 100]], [61, 126, 39, 142, [11, 0, 100, 0, 100, 100, 0, 100]],
+  [0, 276, 34, 122, [0, 0, 100, 0, 89, 100, 0, 100]], [32, 276, 38, 122, [10, 0, 100, 0, 90, 100, 0, 100]], [68, 276, 32, 122, [12, 0, 100, 0, 100, 100, 0, 100]]];
+const KCOL = { gym: '#E8571E', volley: '#9CCBB0', match: '#F2C14E', rest: '#E5DCCB' };
+function weekFacts(monday) {
+  const isos = Array.from({ length: 7 }, (_, i) => localISO(addDays(monday, i)));
+  const logs = state.logs.filter(l => isos.includes(l.date));
+  return { isos, logs, records: logs.reduce((n, l) => n + (l.records || 0), 0), matches: isos.filter(i => i <= today() && isMatch(i)).length };
+}
+function weekComic(monday) {
+  const { isos, logs, records, matches } = weekFacts(monday);
+  const panels = PANELS.map(([l, t, w, h, p], d) => {
+    const iso = isos[d]; const own = logs.filter(x => x.date === iso); const main = own.find(x => x.routine !== 'calma') || own[0];
+    const k = isMatch(iso) ? 'match' : main ? 'gym' : dayFlags(iso).volley ? 'volley' : 'rest';
+    const rec = own.some(x => x.records); const txt = k === 'match' ? '¡Partido!' : main ? (rec ? '¡RÉCORD!' : esc(routineById(main.routine).n)) : k === 'volley' ? 'Vóley' : 'Descanso';
+    const pts = Array.from({ length: 4 }, (_, i) => `${p[i * 2]},${p[i * 2 + 1]}`).join(' ');
+    const rays = rec || k === 'match' ? Array.from({ length: 16 }, (_, i) => { const a = i * 22.5 * Math.PI / 180, q = (z, r) => `${(50 + Math.cos(z) * r).toFixed(1)},${(50 + Math.sin(z) * r).toFixed(1)}`; return `<polygon points="${q(a, 34)} ${q(a - .07, 130)} ${q(a + .07, 130)}" fill="#1E1B18" opacity=".15"/>`; }).join('') : '';
+    const wd = iso === today() ? 6 : 3.5; const right = p[4] < 100 ? 22 : 11;
+    return `<div class="pn" style="left:${l}%;top:${t}px;width:${w}%;height:${h}px;--n:${d}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><clipPath id="wk${d}"><polygon points="${pts}"/></clipPath><polygon points="${pts}" fill="${KCOL[k]}"/><g clip-path="url(#wk${d})">${rays}</g><polygon points="${pts}" fill="none" stroke="#1E1B18" stroke-width="${wd}" vector-effect="non-scaling-stroke"/></svg>
+      <p style="padding-left:${11 + p[0] * w * .035}px;padding-right:${right - 4}px"><b>${DAY_LONG[d].slice(0, 3)} ${Number(iso.slice(8))}</b>${txt}</p><span style="right:${right}px">${dayIcon(k, 32)}</span></div>`;
+  }).join('');
+  const plus = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : '';
+  const line = [plus(logs.length, 'sesión', 'sesiones'), plus(records, 'récord', 'récords'), plus(matches, 'partido', 'partidos')].filter(Boolean).join(' · ') || 'Semana de descanso';
+  return `<div class="comic">${panels}</div><p style="margin:10px 0 0;font-family:var(--display);font-size:22px;text-transform:uppercase;text-align:center">${line}</p>`;
+}
+// Sunday: the week is told as a comic. Monday and Tuesday: last week's page, until she opens it.
+function recapCard(info) {
+  if (info.wd === 6) {
+    const w = weekFacts(mondayOf()); if (!w.logs.length && !w.matches) return '';
+    return `<section aria-label="Tu semana en viñetas"><span class="kicker dark" style="display:block;margin-bottom:10px">TU SEMANA, EN VIÑETAS</span>${weekComic(mondayOf())}</section>`;
+  }
+  const prev = addDays(mondayOf(), -7);
+  if (info.wd > 1 || state.recapSeen === localISO(prev) || !weekFacts(prev).logs.length) return '';
+  return '<button class="btn small yellow" data-action="recap">Tu semana pasada, en viñetas</button>';
+}
+function recapSheet() {
+  const prev = addDays(mondayOf(), -7); state.recapSeen = localISO(prev); save(); render();
+  openSheet(`<span class="kicker dark">LA SEMANA PASADA</span><h3>En viñetas</h3>${weekComic(prev)}<button class="btn" data-close>A por la siguiente</button>`);
+}
+
+/* =========================================================
+   MATCH DIARY
+   ========================================================= */
+// The last match of the previous three days, if she has not told it (or dismissed it) yet
+function pendingMatch() {
+  const start = [...state.logs, ...state.tests].map(x => x.date).sort()[0];
+  for (let i = 1; i <= 3; i++) {
+    const iso = localISO(addDays(new Date(), -i));
+    if (state.diary[iso]) return null;
+    if (state.verses.days[iso] || state.dayEdits[iso]?.match || (start && start <= iso && isMatch(iso))) return iso;
+  }
+  return null;
+}
+function diaryCard() {
+  const iso = pendingMatch(); if (!iso) return '';
+  return `<div class="panel" style="background:var(--yellow)">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker dark">${iso === localISO(addDays(new Date(), -1)) ? 'EL PARTIDO DE AYER' : `EL PARTIDO DEL ${DAY_LONG[weekday(dateOf(iso))]}`}</span><button class="linkbtn" data-action="diarySkip" data-iso="${iso}" style="min-height:36px">Ahora no</button></div>
+    <div style="display:flex;align-items:center;gap:12px">${dayIcon('match', 44)}<div><b style="font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;text-transform:uppercase">¿Cómo fue?</b><p style="margin:2px 0 0;font-size:14px;line-height:1.35">Tres toques y se queda guardado${state.verses.open[iso] ? ' con tu versículo' : ''}.</p></div></div>
+    <button class="btn" data-action="diaryOpen" data-iso="${iso}">Contarlo</button></div>`;
+}
+function diarySheet(iso) {
+  const e = { ...(state.diary[iso] || {}) }; delete e.skip;
+  openSheet(`<span class="kicker dark">${dayName(iso)}</span><h3>El partido</h3>
+    ${Object.entries(DIARY).map(([k, [q, list]]) => `<div><p class="kicker dark" style="margin:0 0 8px">${q}</p><div class="picks" role="group" aria-label="${q}">${list.map(x => `<button type="button" data-pick="${k}" data-v="${x}" aria-pressed="${e[k] === x}">${x}</button>`).join('')}</div></div>`).join('')}
+    <div class="field"><label for="di-n">Una frase (opcional)</label><input id="di-n" maxlength="140" placeholder="Lo que quieras recordar" value="${esc(e.note || '')}"></div>
+    <p class="err" id="diErr" role="alert" hidden></p>
+    <button class="btn" id="diSave">Guardar</button>`, (root) => {
+      root.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.pick; e[k] = e[k] === b.dataset.v ? null : b.dataset.v; buzz(12);
+        root.querySelectorAll(`[data-pick="${k}"]`).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === e[k])));
+      }));
+      $('#diSave', root).addEventListener('click', () => {
+        e.note = $('#di-n', root).value.trim();
+        if (!e.feel && !e.best && !e.next && !e.note) { const m = $('#diErr', root); m.textContent = 'Toca al menos una cosa.'; m.hidden = false; return; }
+        state.diary[iso] = e; save(); render(); daySheet(iso); featherRain(0);
+      });
+    }, true);
+}
+function diaryPage(iso, e, v) {
+  const rays = Array.from({ length: 18 }, (_, i) => { const a = i * 20 * Math.PI / 180, q = (z, r) => `${(175 + Math.cos(z) * r).toFixed(0)},${(80 + Math.sin(z) * r).toFixed(0)}`; return `<polygon points="${q(a, 66)} ${q(a - .06, 330)} ${q(a + .06, 330)}" fill="#1E1B18" opacity=".14"/>`; }).join('');
+  const same = e.next ? Object.values(state.diary).filter(x => x.next === e.next).length : 0;
+  return `<span class="kicker dark">PARTIDO · ${dayName(iso)}</span>
+    <div class="dp"><div class="dp-top"><svg viewBox="0 0 350 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}</svg><h3>¡${esc(e.feel || 'Jugado')}!</h3></div>
+      ${e.best ? `<div style="background:#9CCBB0"><span class="kicker dark">MEJOR MOMENTO</span><b>${esc(e.best)}</b></div>` : ''}
+      ${e.next ? `<div><span class="kicker dark">A MEJORAR</span><b>${esc(e.next)}</b></div>` : ''}
+      ${v ? `<div class="wide ink"><span class="kicker">TU PALABRA DE ESE DÍA</span><p>${verseWords(v)}</p><cite>${esc(v[0])}</cite></div>` : ''}
+      ${e.note ? `<div class="wide"><span class="kicker dark">TU FRASE</span><p>«${esc(e.note)}»</p></div>` : ''}</div>
+    ${same > 1 ? `<p class="hint">Has marcado <b>${esc(e.next)}</b> en ${same} partidos. Los días libres te saldrá algún reto de balón para eso.</p>` : ''}`;
+}
+
+/* =========================================================
+   BALL CHALLENGES: one at a time, free days only
+   ========================================================= */
+let ballTurn = 0;
+const soreShoulder = () => { const from = localISO(addDays(new Date(), -3)); const c = state.checkins.filter(x => x.date >= from).pop(); return !!c && c.shoulder >= 4; };
+function ballToday() {
+  // What she wants to improve in her last matches comes up first; the rest take turns day by day
+  const wish = Object.keys(state.diary).sort().slice(-5).map(k => state.diary[k].next).filter(Boolean);
+  const top = wish.sort((a, b) => wish.filter(x => x === b).length - wish.filter(x => x === a).length)[0];
+  const n = Math.round(dateOf(today()).getTime() / 864e5); const mine = BALLS.filter(b => b.f === top); const rest = BALLS.filter(b => b.f !== top);
+  const turn = (l) => l.map((_, i) => l[(i + n) % l.length]);
+  const list = [...turn(mine), ...turn(rest)]; return list[ballTurn % list.length];
+}
+function ballCard(info) {
+  if (info.kind !== 'rest' || soreShoulder()) return '';
+  const done = state.balls.log.filter(x => x.date === today()).pop(); const b = ballToday(); const best = state.balls.best[b.id];
+  return `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker dark">RETO DE BALÓN · ${Math.round(b.s / 60)} MIN</span><button class="linkbtn" data-action="ballOther" style="min-height:36px">Otro</button></div>
+    <div style="display:flex;align-items:center;gap:14px"><svg width="58" height="58" viewBox="0 0 44 44" style="flex:none" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#F2C14E" stroke="#1E1B18" stroke-width="3"/><path d="M4 16 C14 24 28 26 40 18 M10 38 C14 26 22 12 34 4 M22 2 C16 14 16 30 24 42" fill="none" stroke="#1E1B18" stroke-width="2.5"/></svg>
+      <div><b style="font-family:var(--display);font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase">${b.n}</b><p style="margin:3px 0 0;font-size:14px;line-height:1.35">${b.d}</p></div></div>
+    ${best !== undefined || done ? `<p style="margin:0;font-size:14px;font-weight:800">${best !== undefined ? `Tu récord: ${best}` : ''}${done ? `${best !== undefined ? ' · ' : ''}Hoy ya has hecho uno ✓` : ''}</p>` : ''}
+    <button class="btn ${done ? 'ghost' : ''}" data-action="ballPlay" data-id="${b.id}">Jugar</button></div>`;
+}
+function ballGame(id) {
+  const b = BALLS.find(x => x.id === id); if (!b || $('.reto')) return;
+  const el = document.createElement('div'); el.className = 'reto'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', b.n);
+  const best = state.balls.best[id]; const max = b.max || 999; let n = 0, end = 0, tick = null, raf = 0;
+  const clock = (x) => `${Math.floor(x / 60)}:${pad2(x % 60)}`;
+  const path = b.art === 'wall' ? 'M78 92 Q190 -50 312 66' : 'M90 84 Q92 -40 94 84';
+  el.innerHTML = `<div class="reto-in"><div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker">RETO DE BALÓN</span><button class="btn small ghost reto-x" aria-label="Cerrar">✕</button></div>
+    <h2>${b.n}</h2>
+    <svg viewBox="0 0 350 210" aria-hidden="true">${b.art === 'wall' ? '<rect x="320" y="0" width="14" height="210" fill="#F4EDE1"/>' : ''}<path d="M10 204H340" stroke="#F4EDE1" stroke-width="3" opacity=".4"/>
+      <path class="arc" d="${path}" fill="none" stroke="#E8571E" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/>
+      <g stroke="#F4EDE1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="58" cy="116" r="11" stroke-width="4"/><path d="M58 131V166L48 184 50 202M58 166L70 184 66 202M58 137L72 126 80 104M58 137L66 118 72 100"/></g>
+      <g class="b"><circle r="17" fill="#F2C14E" stroke="#F4EDE1" stroke-width="3"/><path d="M-15 -5C-7 2 6 3 15 -4M-10 14C-7 4 0 -8 10 -14M0 -17C-5 -7 -5 7 2 17" fill="none" stroke="#1E1B18" stroke-width="2"/></g></svg>
+    <b class="reto-t" role="timer">${clock(b.s)}</b><p>${b.how}</p><button class="btn yellow reto-go">Empezar</button><div style="flex:1"></div>
+    <label class="kicker" for="reto-n" style="text-align:center">${b.u}</label>
+    <div class="reto-n"><button type="button" data-d="-1" aria-label="Uno menos">−</button><input id="reto-n" inputmode="numeric" maxlength="3" value="0"><button type="button" data-d="1" aria-label="Uno más">+</button></div>
+    <p style="text-align:center;font-size:14px">${best !== undefined ? `Tu récord: ${best}` : 'Primera vez: lo que salga es récord.'}</p>
+    <button class="btn reto-ok">Guardar</button></div>`;
+  document.body.appendChild(el); keepAwake(true);
+  const inp = $('#reto-n', el), t = $('.reto-t', el), go = $('.reto-go', el), arc = $('.arc', el), ball = $('.b', el), L = arc.getTotalLength();
+  const place = (k) => { const p = arc.getPointAtLength(L * k); ball.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(k * 200).toFixed(0)})`); };
+  const loop = (now) => { if (!el.isConnected) return; const k = (now % 2200) / 1100; place(b.art === 'wall' ? (k < 1 ? k : 2 - k) : k % 1); raf = requestAnimationFrame(loop); };
+  if (reduceMotion()) place(.45); else raf = requestAnimationFrame(loop);
+  const set = (v) => { n = clamp(Math.round(v) || 0, 0, max); inp.value = n; };
+  const stop = () => { clearInterval(tick); tick = null; };
+  const close = () => { stop(); cancelAnimationFrame(raf); document.removeEventListener('keydown', keys); keepAwake(false); el.remove(); render(); };
+  const keys = (e) => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', keys);
+  go.addEventListener('click', () => {
+    if (tick) { stop(); t.textContent = clock(b.s); go.textContent = 'Empezar'; return; }
+    beep(); end = Date.now() + b.s * 1000; go.textContent = 'Volver a empezar';
+    tick = setInterval(() => { const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); t.textContent = clock(left); if (!left) { stop(); go.textContent = 'Otra ronda'; beep(); setTimeout(beep, 250); buzz([200, 100, 200]); } }, 250);
+  });
+  el.querySelectorAll('[data-d]').forEach(x => x.addEventListener('click', () => { set(n + Number(x.dataset.d)); buzz(8); }));
+  inp.addEventListener('focus', () => inp.select()); inp.addEventListener('input', () => { n = clamp(parseInt(inp.value, 10) || 0, 0, max); }); inp.addEventListener('blur', () => set(n));
+  $('.reto-x', el).addEventListener('click', close);
+  $('.reto-ok', el).addEventListener('click', () => {
+    if (!n) { toast('Apunta cuántos has hecho'); inp.focus(); return; }
+    const rec = best === undefined || n > best; state.balls.log.push({ date: today(), id, n }); if (rec) state.balls.best[id] = n; save(); close();
+    toast(rec ? `¡Récord en ${b.n}: ${n}!` : `Guardado: ${n}`); if (rec) featherRain(1);
+  });
+}
+
+/* Pain record: built from the answers she already gives before training. Nothing extra to fill in. */
+let painKey = 'shoulder';
+const PAIN = (v) => v >= 8 ? 'mucho' : v >= 6 ? 'duele' : v >= 4 ? 'molesta' : v >= 2 ? 'leve' : 'nada';
+function painFacts() {
+  const by = {}; for (const c of state.checkins) by[c.date] = Math.max(by[c.date] ?? 0, c[painKey] || 0);
+  const all = Object.keys(by).sort().map(d => [d, by[d]]); const bad = all.filter(x => x[1] >= 4);
+  const before = {}; // last session done on an earlier day, for each sore day
+  for (const [d] of bad) { const l = [...state.logs].reverse().find(x => x.date < d); if (l) { const n = routineById(l.routine).n; before[n] = (before[n] || 0) + 1; } }
+  const top = Object.entries(before).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const month = Array.from({ length: 30 }, (_, i) => localISO(addDays(new Date(), -i))); const care = state.care.items.length ? month.filter(careFull).length : null;
+  return { all, bad, top, care };
+}
+function painText() {
+  const { all, bad, top, care } = painFacts(); const zone = painKey === 'knee' ? 'Rodilla' : 'Hombro';
+  return [`${zone}: molestias apuntadas antes de entrenar`, `Del ${fmtDate(all[0][0])} al ${fmtDate(all[all.length - 1][0])}: ${all.length} días apuntados, ${bad.length} con molestia de 4/10 o más.`,
+    bad.length ? `Días: ${bad.map(([d, v]) => `${fmtDate(d)} (${v}/10)`).join(', ')}.` : '',
+    top.length ? `Última sesión antes de esos días: ${top.map(([n, c]) => `${n} (${c})`).join(', ')}.` : '',
+    painKey === 'shoulder' && care !== null ? `Ejercicios de la médica completos: ${care} de los últimos 30 días.` : ''].filter(Boolean).join('\n');
+}
+function painSheet() {
+  const { all, bad, top, care } = painFacts();
+  openSheet(`<span class="kicker dark">REGISTRO</span><h3>Molestias</h3>
+    <p style="margin:0;font-size:14px;line-height:1.4">Sale de lo que contestas antes de cada sesión. Puede venirte bien para la médica.</p>
+    <div class="seg" role="group" aria-label="Zona">${[['shoulder', 'Hombro'], ['knee', 'Rodilla']].map(([k, l]) => `<button type="button" data-action="painKey" data-k="${k}" aria-pressed="${painKey === k}">${l}</button>`).join('')}</div>
+    <div class="panel" style="box-shadow:none;gap:8px"><p style="margin:0;font-size:15px;line-height:1.45"><b>${bad.length} de ${all.length} días</b> con molestia de 4 o más.${top.length ? ` La sesión anterior fue ${top.map(([n, c]) => `<b>${esc(n)}</b> (${c})`).join(', ')}.` : ''}${painKey === 'shoulder' && care !== null ? ` Ejercicios de la médica: ${care} de los últimos 30 días.` : ''}</p>
+      <p class="hint">Que una sesión vaya antes no quiere decir que sea la causa.</p></div>
+    <div class="panel" style="box-shadow:none;gap:0">${all.slice(-14).reverse().map(([d, v]) => `<div class="exline"><span class="nm">${fmtDate(d)}</span><span>${v ? `${v}/10 · ` : ''}${PAIN(v)}</span></div>`).join('')}</div>
+    <button class="btn" data-action="painShare">Enviar o copiar resumen</button>`);
+}
+async function painShare() {
+  const text = painText();
+  try {
+    if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast('Resumen copiado'); }
+  } catch (e) { if (e?.name !== 'AbortError') toast('No he podido compartirlo'); }
 }
 
 function plannerSheet() {
@@ -2067,6 +2471,8 @@ function sheetBack() {
   if (r.type === 'routine') routineSheet(r.id);
   else if (r.type === 'library') librarySheet();
   else if (r.type === 'builder') renderBuilder();
+  else if (r.type === 'month') monthSheet(r.y, r.m);
+  else if (r.type === 'news') newsSheet(RELEASES.filter(x => r.ids.includes(x.id)), r.updated);
 }
 
 /* Exercise library: every exercise and why it is there */
@@ -2499,7 +2905,7 @@ function finishSession() {
   const unlockedBefore = ROUTINES.filter(isUnlocked).map(r => r.id);
   // If she left it half-done and came back later, count only up to 10 minutes after the last set
   const end = Math.min(Date.now(), (a.lastAt || Date.now()) + 6e5);
-  state.logs.push({ date: a.date || today(), routine: a.routine, checkin: a.checkin, deload: a.deload, target: plannedDays(state.profile), ex: exs, records: records.length, min: Math.max(1, Math.round((end - a.started) / 60000)) });
+  state.logs.push({ date: a.date || today(), routine: a.routine, checkin: a.checkin, deload: a.deload, target: Math.max(1, Object.keys(weekPlan()).length), ex: exs, records: records.length, min: Math.max(1, Math.round((end - a.started) / 60000)) });
   const after = feathers().total;
   const unlocked = ROUTINES.filter(r => isUnlocked(r) && !unlockedBefore.includes(r.id)).map(r => r.n);
   a.finished = { records, min: state.logs[state.logs.length - 1].min, before, after, unlocked };
@@ -2707,7 +3113,7 @@ function viewPerfil() {
         </div>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
       </div>
-      <button class="linkbtn" data-action="news" style="align-self:center">Ver novedades de la app</button>
+      <div style="display:flex;justify-content:center;gap:22px;flex-wrap:wrap">${state.checkins.length ? '<button class="linkbtn" data-action="pain">Registro de molestias</button>' : ''}<button class="linkbtn" data-action="news">Novedades de la app</button></div>
     </div>`;
 }
 
@@ -2754,7 +3160,7 @@ function viewPared() {
   const gained = jumpOf(t) - jumpOf(first);
   const due = (Date.now() - new Date(t.date + 'T12:00:00')) / 864e5 >= 28;
   const msg = state.tests.length > 1
-    ? (gained > 0 ? `<b>+${gained} cm</b> desde tu primer test y ${state.logs.length} sesiones hechas. Ni magia ni suerte: constancia.` : 'Esta vez no ha subido. Pasa: el cansancio y el sueño cuentan mucho. Repite el test descansada.')
+    ? (gained > 0 ? `<b>+${gained} cm</b> desde tu primer test y ${state.logs.length === 1 ? '1 sesión hecha' : `${state.logs.length} sesiones hechas`}. Ni magia ni suerte: constancia.` : 'Esta vez no ha subido. Pasa: el cansancio y el sueño cuentan mucho. Repite el test descansada.')
     : 'Primera marca en la pared. Dentro de 4 semanas repetimos y vemos cuánto ha subido.';
   return top + `<div class="wrap pull">
       ${wallSvg()}
@@ -3190,11 +3596,32 @@ function whatsNew() {
   if (!first) newsSheet(fresh, true); // a brand-new user has nothing to compare with
 }
 function newsSheet(list, updated = false) {
-  openSheet(`<span class="kicker dark">${updated ? 'APP ACTUALIZADA' : 'HISTORIAL DE CAMBIOS'}</span><h3>Novedades</h3>
-    ${updated ? coach('la app se ha actualizado y tus datos siguen todos aquí. Esto es lo nuevo:', { happy: true }) : ''}
-    ${list.map(r => `<div><p class="kicker dark" style="margin:0 0 8px">${fmtDate(r.id)} · ${r.t}</p><ul>${r.items.map(([t, d]) => `<li><b>${t}</b> ${d}</li>`).join('')}</ul></div>`).join('')}
-    ${updated && !state.care.items.length ? `<p class="note" style="margin:0"><b>Se busca:</b> los ejercicios de hombro que te mandó la médica. Pásaselos a quien me programó o me los invento yo, y solo me sé uno: enterrar huesos, 3 × 10.</p>` : ''}
+  const n = list.length; if (!n) return;
+  if (updated) list = [...list].sort((x, y) => x.id < y.id ? -1 : 1); // several at once: read them in the order they came
+  openSheet(`<span class="kicker dark">${updated ? (n > 1 ? `${n === 2 ? 'DOS' : n} ACTUALIZACIONES` : 'APP ACTUALIZADA') : 'HISTORIAL DE CAMBIOS'}</span><h3>Novedades</h3>
+    ${updated ? coach(`${n > 1 ? `han llegado ${n === 2 ? 'dos' : n} actualizaciones juntas` : 'la app se ha actualizado'} y tus datos siguen todos aquí. Esto es lo nuevo:`, { happy: true }) : ''}
+    ${list.map((r, i) => `<section class="rel"><p class="kicker dark" style="margin:0">${updated && n > 1 ? `ACTUALIZACIÓN ${i + 1} DE ${n}` : fmtDate(r.id.slice(0, 10))}</p><h4>${r.t}</h4>
+      <ul>${r.items.map(([t, d]) => `<li><b>${t}</b> ${d}</li>`).join('')}</ul>
+      ${r.pics ? `<button class="btn small yellow" data-action="newsPics" data-id="${r.id}">Ver en imágenes</button>` : ''}</section>`).join('')}
+    ${updated && !state.care.items.length ? `<p class="note" style="margin:0"><b>Se sigue buscando:</b> los ejercicios de hombro de la médica. Ya he enterrado tres huesos esperando.</p>` : ''}
     <button class="btn" data-close>${updated ? '¡A verlo!' : 'Cerrar'}</button>`);
+  sheetReturn = { type: 'news', ids: list.map(r => r.id), updated };
+}
+// Real screenshots, loaded only when she asks for them
+function picsSheet(id) {
+  const r = RELEASES.find(x => x.id === id); if (!r?.pics) return;
+  const back = sheetReturn;
+  openSheet(`<span class="kicker dark">EN IMÁGENES</span><h3>${r.t}</h3>
+    <div class="pics" id="pics" tabindex="0" aria-label="Capturas, desliza para ver más">${r.pics.map(([f, c], i) => `<figure><img src="novedades/${f}.jpg" alt="Captura: ${c}" width="585" height="1140"><figcaption><b>${i + 1}/${r.pics.length}</b> ${c}</figcaption></figure>`).join('')}</div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:18px"><button type="button" class="mnav" data-p="-1" aria-label="Anterior">←</button><div class="dots" aria-hidden="true">${r.pics.map(() => '<i></i>').join('')}</div><button type="button" class="mnav" data-p="1" aria-label="Siguiente">→</button></div>
+    <button class="btn" data-action="sheetBack">← Volver a la nota</button>`, (root) => {
+      const box = $('#pics', root), dots = [...root.querySelectorAll('.dots i')], w = () => box.firstElementChild.offsetWidth + 14;
+      const at = () => clamp(Math.round(box.scrollLeft / w()), 0, dots.length - 1); const mark = () => dots.forEach((d, i) => d.classList.toggle('on', i === at()));
+      box.addEventListener('scroll', mark, { passive: true }); mark();
+      root.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => box.scrollTo({ left: clamp(at() + Number(b.dataset.p), 0, dots.length - 1) * w(), behavior: reduceMotion() ? 'auto' : 'smooth' })));
+      root.querySelectorAll('.pics img').forEach(img => img.addEventListener('error', () => { img.replaceWith(Object.assign(document.createElement('p'), { className: 'hint', textContent: 'Esta imagen necesita internet la primera vez.' })); }));
+    }, true);
+  sheetReturn = back;
 }
 
 /* =========================================================
@@ -3408,6 +3835,18 @@ document.addEventListener('click', (e) => {
       for (const [d, rid] of Object.entries(state.planOverrides)) if (rid === el.dataset.id) delete state.planOverrides[d];
       save(); sheet.close(); render(); toast('Rutina borrada'); break;
     case 'planner': plannerSheet(); break;
+    case 'dayOpen': daySheet(el.dataset.iso); break;
+    case 'month': monthSheet(); break;
+    case 'monthGo': monthSheet(Number(el.dataset.y), Number(el.dataset.m)); break;
+    case 'recap': recapSheet(); break;
+    case 'pain': painSheet(); break;
+    case 'diaryOpen': diarySheet(el.dataset.iso); break;
+    case 'diarySkip': state.diary[el.dataset.iso] = { skip: true }; save(); render(); toast('Vale. Si cambias de idea, está en el mes.'); break;
+    case 'ballOther': { ballTurn += 1; const y = window.scrollY; render(); window.scrollTo(0, y); break; }
+    case 'ballPlay': ballGame(el.dataset.id); break;
+    case 'newsPics': picsSheet(el.dataset.id); break;
+    case 'painKey': painKey = el.dataset.k; painSheet(); break;
+    case 'painShare': painShare(); break;
     case 'start':
       if (!isUnlocked(routineById(el.dataset.routine))) { feathersSheet(); break; }
       if (state.active?.finished) state.active = null;

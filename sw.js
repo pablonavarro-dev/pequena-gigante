@@ -1,6 +1,6 @@
 // Service worker: keeps the app available offline (gym, sports hall).
 // Bump VERSION on every release so phones pick up the new files.
-const VERSION = 'pg-my0l8xbh';
+const VERSION = 'pg-my0mirnf';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
